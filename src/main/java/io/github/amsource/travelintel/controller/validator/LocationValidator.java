@@ -14,7 +14,7 @@ import java.lang.annotation.Target;
 @Constraint(validatedBy = LocationValidatorImpl.class)
 public @interface LocationValidator {
 
-  String message() default "Either city or both latitude and longitude must be provided.";
+  String message() default "South east Asian city must be provided.";
   Class<?>[] groups() default {};
   Class<? extends Payload>[] payload() default {};
 }

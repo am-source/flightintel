@@ -1,7 +1,9 @@
 package io.github.amsource.travelintel.client;
 
-import java.util.List;
-
+/**
+ * Data model representing the response from the Open Meteo API. 
+ * This class is used to deserialize the JSON response from the API into a Java object.
+ */
 public class OpenMeteoResponse {
 
     private double latitude;
@@ -11,9 +13,8 @@ public class OpenMeteoResponse {
     private String timezone;
     private String timezone_abbreviation;
     private double elevation;
-    private CurrentWeather current_weather;
-    private Hourly hourly;
-    private HourlyUnits hourly_units;
+    private Current current;
+    private CurrentUnits current_units;
 
     public double getLatitude() {
         return latitude;
@@ -71,69 +72,30 @@ public class OpenMeteoResponse {
         this.elevation = elevation;
     }
 
-    public CurrentWeather getCurrent_weather() {
-        return current_weather;
+    public Current getCurrent() {
+        return current;
     }
 
-    public void setCurrent_weather(CurrentWeather current_weather) {
-        this.current_weather = current_weather;
+    public void setCurrent(Current current) {
+        this.current = current;
     }
 
-    public Hourly getHourly() {
-        return hourly;
+    public CurrentUnits getCurrent_units() {
+        return current_units;
     }
 
-    public void setHourly(Hourly hourly) {
-        this.hourly = hourly;
+    public void setCurrent_units(CurrentUnits current_units) {
+        this.current_units = current_units;
     }
 
-    public HourlyUnits getHourly_units() {
-        return hourly_units;
-    }
+    public static class Current {
 
-    public void setHourly_units(HourlyUnits hourly_units) {
-        this.hourly_units = hourly_units;
-    }
-
-    public static class CurrentWeather {
-
-        private double temperature;
-        private double windspeed;
-        private double winddirection;
-        private int weathercode;
         private String time;
-
-        public double getTemperature() {
-            return temperature;
-        }
-
-        public void setTemperature(double temperature) {
-            this.temperature = temperature;
-        }
-
-        public double getWindspeed() {
-            return windspeed;
-        }
-
-        public void setWindspeed(double windspeed) {
-            this.windspeed = windspeed;
-        }
-
-        public double getWinddirection() {
-            return winddirection;
-        }
-
-        public void setWinddirection(double winddirection) {
-            this.winddirection = winddirection;
-        }
-
-        public int getWeathercode() {
-            return weathercode;
-        }
-
-        public void setWeathercode(int weathercode) {
-            this.weathercode = weathercode;
-        }
+        private int interval;
+        private double temperature_2m;
+        private double relative_humidity_2m;
+        private double precipitation;
+        private double rain;
 
         public String getTime() {
             return time;
@@ -142,64 +104,56 @@ public class OpenMeteoResponse {
         public void setTime(String time) {
             this.time = time;
         }
-    }
 
-    public static class Hourly {
-
-        private List<String> time;
-        private List<Double> temperature_2m;
-        private List<Double> relativehumidity_2m;
-        private List<Double> rain;
-        private List<Double> windspeed_10m;
-
-        public List<String> getTime() {
-            return time;
+        public int getInterval() {
+            return interval;
         }
 
-        public void setTime(List<String> time) {
-            this.time = time;
+        public void setInterval(int interval) {
+            this.interval = interval;
         }
 
-        public List<Double> getTemperature_2m() {
+        public double getTemperature_2m() {
             return temperature_2m;
         }
 
-        public void setTemperature_2m(List<Double> temperature_2m) {
+        public void setTemperature_2m(double temperature_2m) {
             this.temperature_2m = temperature_2m;
         }
 
-        public List<Double> getRelativehumidity_2m() {
-            return relativehumidity_2m;
+        public double getRelative_humidity_2m() {
+            return relative_humidity_2m;
         }
 
-        public void setRelativehumidity_2m(List<Double> relativehumidity_2m) {
-            this.relativehumidity_2m = relativehumidity_2m;
+        public void setRelative_humidity_2m(double relative_humidity_2m) {
+            this.relative_humidity_2m = relative_humidity_2m;
         }
 
-        public List<Double> getRain() {
+        public double getPrecipitation() {
+            return precipitation;
+        }
+
+        public void setPrecipitation(double precipitation) {
+            this.precipitation = precipitation;
+        }
+
+        public double getRain() {
             return rain;
         }
 
-        public void setRain(List<Double> rain) {
+        public void setRain(double rain) {
             this.rain = rain;
-        }
-
-        public List<Double> getWindspeed_10m() {
-            return windspeed_10m;
-        }
-
-        public void setWindspeed_10m(List<Double> windspeed_10m) {
-            this.windspeed_10m = windspeed_10m;
         }
     }
 
-    public static class HourlyUnits {
+    public static class CurrentUnits {
 
         private String time;
+        private String interval;
         private String temperature_2m;
-        private String relativehumidity_2m;
+        private String relative_humidity_2m;
+        private String precipitation;
         private String rain;
-        private String windspeed_10m;
 
         public String getTime() {
             return time;
@@ -207,6 +161,14 @@ public class OpenMeteoResponse {
 
         public void setTime(String time) {
             this.time = time;
+        }
+
+        public String getInterval() {
+            return interval;
+        }
+
+        public void setInterval(String interval) {
+            this.interval = interval;
         }
 
         public String getTemperature_2m() {
@@ -217,12 +179,20 @@ public class OpenMeteoResponse {
             this.temperature_2m = temperature_2m;
         }
 
-        public String getRelativehumidity_2m() {
-            return relativehumidity_2m;
+        public String getRelative_humidity_2m() {
+            return relative_humidity_2m;
         }
 
-        public void setRelativehumidity_2m(String relativehumidity_2m) {
-            this.relativehumidity_2m = relativehumidity_2m;
+        public void setRelative_humidity_2m(String relative_humidity_2m) {
+            this.relative_humidity_2m = relative_humidity_2m;
+        }
+
+        public String getPrecipitation() {
+            return precipitation;
+        }
+
+        public void setPrecipitation(String precipitation) {
+            this.precipitation = precipitation;
         }
 
         public String getRain() {
@@ -231,14 +201,6 @@ public class OpenMeteoResponse {
 
         public void setRain(String rain) {
             this.rain = rain;
-        }
-
-        public String getWindspeed_10m() {
-            return windspeed_10m;
-        }
-
-        public void setWindspeed_10m(String windspeed_10m) {
-            this.windspeed_10m = windspeed_10m;
         }
     }
 }

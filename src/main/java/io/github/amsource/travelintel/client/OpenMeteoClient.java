@@ -4,6 +4,10 @@ import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 
+/**
+ * Client for fetching weather data from the Open Meteo API. 
+ * This client is responsible for making HTTP requests to the Open Meteo API
+ */
 @Component
 public class OpenMeteoClient {
 
@@ -12,25 +16,23 @@ public class OpenMeteoClient {
 
     // TODO: when fetching a snapshot from open meteo, try to use multiple coordinates (e.g. N,E,S,W, central - points
     //  and take the median
-
-
-
+    /**
+     * Fetches the current weather snapshot for the given latitude and longitude coordinates.
+     * @param latitude Latitude of the location for which to fetch the weather snapshot
+     * @param longitude Longitude of the location for which to fetch the weather snapshot
+     * @return OpenMeteoResponse containing the weather data for the specified coordinates
+     */
     public OpenMeteoResponse fetchWeatherSnapshot(double latitude, double longitude) {
-
-        var response = WebClient.create(BASE_URL)
+        return WebClient.create(BASE_URL)
                 .method(HttpMethod.GET)
                 .uri(uriBuilder -> uriBuilder
                         .path(FORECAST_PATH)
                         .queryParam("latitude", latitude)
                         .queryParam("longitude", longitude)
-                        .queryParam("current_weather", "true")
+                        .queryParam("current", "temperature_2m,relative_humidity_2m,rain")
                         .build())
                 .retrieve()
                 .bodyToMono(OpenMeteoResponse.class)
                 .block();
-
-        // Implementation for fetching weather snapshot
-        return response;
     }
-
 }

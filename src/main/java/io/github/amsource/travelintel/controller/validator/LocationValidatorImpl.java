@@ -11,19 +11,10 @@ public class LocationValidatorImpl implements ConstraintValidator<LocationValida
 
   @Override
   public boolean isValid(WeatherRequest value, ConstraintValidatorContext context) {
-    var validCity = value.getLatitude() == null && value.getLongitude() == null && validateCity(value.getCity());
-    if (validCity) {
-      return true;
-    }
-
-    return value.getCity() == null && validateLatitudeLongitude(value.getLatitude(), value.getLongitude());
+    return validateCity(value.getCity());
   }
 
   private boolean validateCity(String city) {
-    return city != null && !city.isBlank() && Arrays.stream(City.values()).anyMatch(c -> c.name().equals(city));
-  }
-
-  private boolean validateLatitudeLongitude(Double latitude, Double longitude) {
-    return (latitude != null && latitude >= -90 && latitude <= 90) && (longitude != null && longitude >= -180 && longitude <= 180);
+    return city != null && !city.isBlank() && City.getCity(city).isPresent();
   }
 }

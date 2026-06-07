@@ -19,13 +19,11 @@ public class WeatherSnapshot {
     private Instant timestamp;
     @Embedded
     private Coordinates coordinates;
-    @Enumerated(EnumType.STRING)
-    private City city;
-    @Enumerated(EnumType.STRING)
-    private Country country;
-    private double relativeHumidity;
-    private double temperatureInCelsius;
-    private float rainfallInMm;
+    private String city;
+    private String country;
+    private Double relativeHumidity;
+    private Double temperatureInCelsius;
+    private Double rainfallInMm;
 
 
     public Instant getTimestamp() {
@@ -44,43 +42,43 @@ public class WeatherSnapshot {
         this.coordinates = coordinates;
     }
 
-    public City getCity() {
+    public String getCity() {
         return city;
     }
 
-    public void setCity(City city) {
+    public void setCity(String city) {
         this.city = city;
     }
 
-    public Country getCountry() {
+    public String getCountry() {
         return country;
     }
 
-    public void setCountry(Country country) {
+    public void setCountry(String country) {
         this.country = country;
     }
 
-    public double getRelativeHumidity() {
+    public Double getRelativeHumidity() {
         return relativeHumidity;
     }
 
-    public void setRelativeHumidity(double relativeHumidity) {
+    public void setRelativeHumidity(Double relativeHumidity) {
         this.relativeHumidity = relativeHumidity;
     }
 
-    public double getTemperatureInCelsius() {
+    public Double getTemperatureInCelsius() {
         return temperatureInCelsius;
     }
 
-    public void setTemperatureInCelsius(double temperatureInCelsius) {
+    public void setTemperatureInCelsius(Double temperatureInCelsius) {
         this.temperatureInCelsius = temperatureInCelsius;
     }
 
-    public float getRainfallInMm() {
+    public Double getRainfallInMm() {
         return rainfallInMm;
     }
 
-    public void setRainfallInMm(float rainfallInMm) {
+    public void setRainfallInMm(Double rainfallInMm) {
         this.rainfallInMm = rainfallInMm;
     }
 
@@ -98,25 +96,25 @@ public class WeatherSnapshot {
 
         public Coordinates() {}
 
-        public Coordinates(double latitude, double longitude) {
+        public Coordinates(Double latitude, Double longitude) {
             this.latitude = latitude;
             this.longitude = longitude;
         }
 
 
-        public double getLatitude() {
+        public Double getLatitude() {
             return latitude;
         }
 
-        public void setLatitude(double latitude) {
+        public void setLatitude(Double latitude) {
             this.latitude = latitude;
         }
 
-        public double getLongitude() {
+        public Double getLongitude() {
             return longitude;
         }
 
-        public void setLongitude(double longitude) {
+        public void setLongitude(Double longitude) {
             this.longitude = longitude;
         }
     }
