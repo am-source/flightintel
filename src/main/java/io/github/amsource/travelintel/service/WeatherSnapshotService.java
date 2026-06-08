@@ -1,5 +1,7 @@
 package io.github.amsource.travelintel.service;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -10,6 +12,7 @@ import io.github.amsource.travelintel.model.WeatherSnapshot;
 import io.github.amsource.travelintel.model.WeatherSnapshot.Coordinates;
 import io.github.amsource.travelintel.repository.WeatherSnapShotRepository;
 
+import java.time.Instant;
 import java.util.List;
 
 /**
@@ -18,6 +21,7 @@ import java.util.List;
 @Service
 public class WeatherSnapshotService {
 
+    private static final Logger LOG = LoggerFactory.getLogger(WeatherSnapshotService.class);
     private final OpenMeteoClient openMeteoClient;
     private final WeatherSnapShotRepository weatherSnapShotRepository;
 
@@ -52,7 +56,12 @@ public class WeatherSnapshotService {
      * @return The current WeatherSnapshot for the specified city
      */
     public WeatherSnapshot getCurrentWeatherSnapShot(City city) {
-        return fetchAndStoreWeatherSnapshot(city);
+        try {
+            return fetchAndStoreWeatherSnapshot(city);
+        } catch (Exception ex) {
+            LOG.error("Error fetching weather snapshot for {}: {}", city, ex.getMessage(), ex);
+            throw new RuntimeException("Failed to fetch weather snapshot for " + city, ex);
+        }
     }
 
     /**
@@ -62,11 +71,19 @@ public class WeatherSnapshotService {
      */
     private WeatherSnapshot fetchAndStoreWeatherSnapshot(City city) {
         var weatherSnapshot = openMeteoClient.fetchWeatherSnapshot(city.latitude, city.longitude);
-        // Convert OpenMeteoResponse to WeatherSnapshot entity and save to repository
-        // Example conversion (you would need to implement the actual conversion logic)
-        var snapshotEntity = WeatherSnapshotMapper.to(weatherSnapshot, city);
+        
+        if (weatherSnapshot == null) {
+            LOG.warn("OpenMeteo returned no response for {}", city);
+            throw new RuntimeException("No weather data received for " + city);
+        }
 
-        return weatherSnapShotRepository.save(snapshotEntity);
+        LOG.info("Fetched weather snapshot for {} at {}", city, Instant.now());
+        // Convert OpenMeteoResponse to WeatherSnapshot entity and save to repository
+        var snapshotEntity = WeatherSnapshotMapper.to(weatherSnapshot, city);
+        var savedWeatherSnapshot = weatherSnapShotRepository.save(snapshotEntity);
+        LOG.info("Saved weather snapshot for {}", city);
+
+        return savedWeatherSnapshot;
     }
 
 
@@ -83,7 +100,7 @@ public class WeatherSnapshotService {
          */
         static WeatherSnapshot to(OpenMeteoResponse response,  City city) {
             var snapshot = new WeatherSnapshot();
-            snapshot.setTimestamp(java.time.Instant.now());
+            snapshot.setTimestamp(Instant.now());
             snapshot.setCoordinates(new Coordinates(response.getLatitude(), response.getLongitude()));
             snapshot.setCity(city.name());
             snapshot.setCountry(city.country.name());
